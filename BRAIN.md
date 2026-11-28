@@ -1,4 +1,8 @@
-# External materials
+# Brain
+
+Knowledge home: Google Drive, resolved by project key using the owner’s authorized registry.
+
+Visibility: public
 
 Project key: `forsvn/proof`.
 
@@ -11,3 +15,10 @@ Git owns authoring text that fits this repository's audience, code, asset recipe
 For remote access, use the personal Executor v2 profile identified by the private registry and verify its current account. The registry records the dated folder and sharing checks. Put access blockers in the owning work record. Do not change folder sharing to resolve access.
 
 Keep this public guide limited to the project key and storage rules. Exact folder IDs, account details, mount paths, and private file names belong in the private lookup. A Drive URL is a locator, not access permission.
+
+## Project records
+
+- [VISION.md](VISION.md): purpose, intended users and outcomes.
+- [PROGRESS.md](PROGRESS.md): current evidence, decision gates and next steps.
+- [ANATOMY.md](ANATOMY.md): implemented architecture, tech stack and working commands.
+- Supporting: [DESIGN.md](DESIGN.md), [README.md](README.md), and [CHANGELOG.md](CHANGELOG.md).
