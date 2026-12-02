@@ -8,7 +8,7 @@ Proof SDK is the open-source editor, collaboration server, provenance model, and
 
 If you want the hosted product, use [Proof](https://proofeditor.ai). Hosted Proof is made by [Every](https://every.to).
 
-Project records: [BRAIN.md](BRAIN.md), [VISION.md](VISION.md), [PROGRESS.md](PROGRESS.md), and [ANATOMY.md](ANATOMY.md). Supporting: [DESIGN.md](DESIGN.md) and [CHANGELOG.md](CHANGELOG.md).
+Project records: [VISION.md](VISION.md), [USAGE.md](USAGE.md), [PROGRESS.md](PROGRESS.md), and [ANATOMY.md](ANATOMY.md). Supporting: [DESIGN.md](DESIGN.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## What Is Included
 

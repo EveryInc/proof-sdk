@@ -1,7 +1,9 @@
 # Project context
 
-Core Horsemen records: [BRAIN.md](BRAIN.md), [VISION.md](VISION.md), [PROGRESS.md](PROGRESS.md), [ANATOMY.md](ANATOMY.md).
+Before project work, read the top of [PROGRESS.md](PROGRESS.md). Open the other
+records when the task needs them. Use the `horsemen` skill to keep them current.
 
-Supporting project docs: [DESIGN.md](DESIGN.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
+Project records: [VISION.md](VISION.md), [USAGE.md](USAGE.md),
+[PROGRESS.md](PROGRESS.md), [ANATOMY.md](ANATOMY.md).
 
-- [CHANGELOG.md](CHANGELOG.md)
+Supporting docs: [DESIGN.md](DESIGN.md), [README.md](README.md), [CHANGELOG.md](CHANGELOG.md).
