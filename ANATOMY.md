@@ -6,9 +6,10 @@ Milkdown browser editor plus a local Express server, as npm workspaces. Source:
 
 ## Stack
 
-- Editor: TypeScript, Vite, Milkdown and ProseMirror. Yjs and Hocuspocus for collaboration; IndexedDB for local Yjs state.
-- Server: Express, `ws`, and SQLite through `better-sqlite3`. Run with `tsx`.
-- S3 media adapter: in the manifest only. No account is connected.
+- Editor: TypeScript 5, Vite 5, Milkdown 7 and ProseMirror. Yjs 13 and Hocuspocus 2 for collaboration; IndexedDB for local Yjs state.
+- Server: Express 5, `ws` 8, and SQLite through `better-sqlite3` 12. Run with `tsx` 4. Node types target Node 20; no engine pin.
+- Validation: `zod` 3.
+- S3 media adapter: AWS SDK 3, in the manifest only. No account is connected.
 
 ## Map
 
@@ -21,10 +22,22 @@ Milkdown browser editor plus a local Express server, as npm workspaces. Source:
 
 ## How it connects
 
-1. Conquistador starts the server on `127.0.0.1` with no cloud or S3 settings.
-2. The browser editor loads the document; an agent edits it through the bridge routes.
-3. Check findings arrive as comments through `POST /documents/:slug/ops` with `by: "ai:conquistador-check"`.
-4. A person stamps approval in the browser; events appear in `GET /documents/:slug/events/pending`.
+```mermaid
+flowchart LR
+  conq["Conquistador"] -->|starts on 127.0.0.1| server["Express server<br/>server/index.ts"]
+  conq -->|POST /documents/:slug/ops, events/pending| agentr["Agent and bridge routes<br/>server/agent-routes.ts, server/bridge.ts"]
+  editor["Browser editor<br/>src/editor/, src/ui/"] -->|approval stamp| review["Review routes<br/>server/conquistador-review.ts"]
+  editor <-->|Yjs over /ws| collab["Collaboration, Hocuspocus<br/>server/collab.ts"]
+  editor --> idb[("IndexedDB<br/>local Yjs state")]
+  server --> agentr & review & collab
+  agentr --> engine["Document engine<br/>server/document-engine.ts"]
+  engine & review & collab --> db[("SQLite<br/>server/db.ts")]
+  sdk["SDK workspaces<br/>packages/"] -->|re-export| server
+```
+
+- Check findings arrive as comments with `by: "ai:conquistador-check"`.
+- Only a same-origin browser request with the owner link can stamp approval.
+  The stamp holds the text's SHA-256, so any edit clears it.
 
 ## Run
 
